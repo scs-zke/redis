@@ -1,10 +1,10 @@
-FROM alpine:3.24 AS builder
+FROM alpine:3.25 AS builder
 
 ARG TARGETARCH
 
 ARG EXPORTER_URL="https://github.com/oliver006/redis_exporter/releases/download"
 
-ARG REDIS_EXPORTER_VERSION="v1.90.0"
+ARG REDIS_EXPORTER_VERSION="v1.101.1"
 
 WORKDIR /tmp
 
