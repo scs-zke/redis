@@ -1,6 +1,10 @@
 ---
 name: Build and Push Image
 
+permissions:
+  contents: read
+  packages: write
+
 on:
   workflow_dispatch:
   push:
@@ -31,18 +35,14 @@ jobs:
   build-and-push-redis8:
     runs-on: ubuntu-latest
 
-    permissions:
-      contents: write
-      security-events: write
-      pull-requests: write
-      packages: write
+
 
     steps:
       - name: Checkout github.repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Log in to the Container registry
-        uses: docker/login-action@v3
+        uses: docker/login-action@v4
         with:
           registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
@@ -50,7 +50,7 @@ jobs:
 
       - name: Extract metadata (tags, labels) for redis8
         id: meta
-        uses: docker/metadata-action@v5
+        uses: docker/metadata-action@v6
         with:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_PREFIX }}/redis8
           tags: |
@@ -66,7 +66,7 @@ jobs:
 
       - name: Build and push Docker redis8 image
         id: push
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           file: Dockerfile.8
@@ -79,18 +79,12 @@ jobs:
   build-and-push-redis8-sentinel:
     runs-on: ubuntu-latest
 
-    permissions:
-      contents: write
-      security-events: write
-      pull-requests: write
-      packages: write
-
     steps:
       - name: Checkout github.repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Log in to the Container registry
-        uses: docker/login-action@v3
+        uses: docker/login-action@v4
         with:
           registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
@@ -98,7 +92,7 @@ jobs:
 
       - name: Extract metadata (tags, labels) for redis8-sentinel
         id: meta
-        uses: docker/metadata-action@v5
+        uses: docker/metadata-action@v6
         with:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_PREFIX }}/redis8-sentinel
           tags: |
@@ -114,7 +108,7 @@ jobs:
 
       - name: Build and push Docker redis8-sentinel image
         id: push
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           file: Dockerfile.8.sentinel
@@ -127,18 +121,12 @@ jobs:
   build-and-push-redis7:
     runs-on: ubuntu-latest
 
-    permissions:
-      contents: write
-      security-events: write
-      pull-requests: write
-      packages: write
-
     steps:
       - name: Checkout github.repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Log in to the Container registry
-        uses: docker/login-action@v3
+        uses: docker/login-action@v4
         with:
           registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
@@ -146,7 +134,7 @@ jobs:
 
       - name: Extract metadata (tags, labels) for redis7
         id: meta
-        uses: docker/metadata-action@v5
+        uses: docker/metadata-action@v6
         with:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_PREFIX }}/redis7
           tags: |
@@ -162,7 +150,7 @@ jobs:
 
       - name: Build and push Docker redis7 image
         id: push
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           file: Dockerfile.7
@@ -175,18 +163,12 @@ jobs:
   build-and-push-redis7-sentinel:
     runs-on: ubuntu-latest
 
-    permissions:
-      contents: write
-      security-events: write
-      pull-requests: write
-      packages: write
-
     steps:
       - name: Checkout github.repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Log in to the Container registry
-        uses: docker/login-action@v3
+        uses: docker/login-action@v4
         with:
           registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
@@ -194,7 +176,7 @@ jobs:
 
       - name: Extract metadata (tags, labels) for redis7-sentinel
         id: meta
-        uses: docker/metadata-action@v5
+        uses: docker/metadata-action@v6
         with:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_PREFIX }}/redis7-sentinel
           tags: |
@@ -210,7 +192,7 @@ jobs:
 
       - name: Build and push Docker redis7-sentinel image
         id: push
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           file: Dockerfile.7.sentinel
@@ -223,18 +205,12 @@ jobs:
   build-and-push-redis-exporter:
     runs-on: ubuntu-latest
 
-    permissions:
-      contents: write
-      security-events: write
-      pull-requests: write
-      packages: write
-
     steps:
       - name: Checkout github.repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Log in to the Container registry
-        uses: docker/login-action@v3
+        uses: docker/login-action@v4
         with:
           registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
@@ -242,7 +218,7 @@ jobs:
 
       - name: Extract metadata (tags, labels) for redis-exporter
         id: meta
-        uses: docker/metadata-action@v5
+        uses: docker/metadata-action@v6
         with:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_PREFIX }}/redis-exporter
           tags: |
@@ -258,7 +234,7 @@ jobs:
 
       - name: Build and push Docker redis-exporter image
         id: push
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           file: Dockerfile.exporter
